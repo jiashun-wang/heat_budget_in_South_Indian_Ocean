@@ -1,0 +1,6 @@
+
+		begin
+      f = addfile("/Volumes/SHARGE DISK/O_Therm/data/ORAS5/Indonesian-Seas/sosstsst_control_monthly_highres_2D_196005_CONS_v0.1.nc","r")
+      print(f)
+		end
+    
