@@ -1,0 +1,6 @@
+clear;close;clc;
+ncdisp("/Volumes/SHARGE DISK/O_Therm/data/raw/ORAS5/" + ...
+    "sea_surface_temperature/" + ...
+    "sosstsst_control_monthly_highres_2D_199012_CONS_v0.1.nc")
+
+%% 
