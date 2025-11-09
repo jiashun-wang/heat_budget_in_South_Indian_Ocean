@@ -40,6 +40,13 @@ lon = lon_region(:,1);
 
 [sst_delta_lat, sst_delta_lon] = gradient(sosstsst2_region, lat, lon);
 
+R = 6371e3;
+
+dy = 2*pi*R/360;%纬度方向上 每 1° 的弧长（不随纬度变化）
+dx = 2*pi*R/360* cosd(lat);%经度方向上 每 1° 的弧长（随纬度变化）
+
+dT_dy = sst_delta_lat / dy;                  % °C per m
+dT_dx = sst_delta_lon ./ dx;   % °C per m
 
 %% 保存结果为 nc 文件
 
@@ -54,24 +61,24 @@ outFile = fullfile(newfolderPath, sprintf('sst_delta_%03d.nc', i));
 nccreate(outFile, 'lon', 'Dimensions', {'lon', length(lon)}, 'Datatype', 'double');
 nccreate(outFile, 'lat', 'Dimensions', {'lat', length(lat)}, 'Datatype', 'double');
 
-nccreate(outFile, 'sst_delta_lat', 'Dimensions', {'lon', length(lon), 'lat', length(lat)}, 'Datatype', 'double');
-nccreate(outFile, 'sst_delta_lon', 'Dimensions', {'lon', length(lon), 'lat', length(lat)}, 'Datatype', 'double');
+nccreate(outFile, 'dT_dy', 'Dimensions', {'lon', length(lon), 'lat', length(lat)}, 'Datatype', 'double');
+nccreate(outFile, 'dT_dx', 'Dimensions', {'lon', length(lon), 'lat', length(lat)}, 'Datatype', 'double');
 nccreate(outFile, 'sst_delta_t',   'Dimensions', {'lon', length(lon), 'lat', length(lat)}, 'Datatype', 'double');
 nccreate(outFile, 'index_i',       'Dimensions', {'scalar', 1}, 'Datatype', 'int32');
 
 % 写入数据
 ncwrite(outFile, 'lon', lon);
 ncwrite(outFile, 'lat', lat);
-ncwrite(outFile, 'sst_delta_lat', sst_delta_lat);
-ncwrite(outFile, 'sst_delta_lon', sst_delta_lon);
+ncwrite(outFile, 'dT_dy', dT_dy);
+ncwrite(outFile, 'dT_dx', sst_delta_lon);
 ncwrite(outFile, 'sst_delta_t', sst_delta_t);
 ncwrite(outFile, 'index_i', i);
 
 % 添加属性（可选）
 ncwriteatt(outFile, '/', 'description', 'SST spatial and temporal differences');
-ncwriteatt(outFile, 'sst_delta_lat', 'units', 'K/deg_lat');
-ncwriteatt(outFile, 'sst_delta_lon', 'units', 'K/deg_lon');
-ncwriteatt(outFile, 'sst_delta_t', 'units', 'K');
+ncwriteatt(outFile, 'dT_dy', 'units', 'K/m');
+ncwriteatt(outFile, 'dT_dx', 'units', 'K/m');
+ncwriteatt(outFile, 'sst_delta_t', 'units', 'K/month');
 ncwriteatt(outFile, 'lon', 'units', 'degrees_east');
 ncwriteatt(outFile, 'lat', 'units', 'degrees_north');
 

@@ -19,7 +19,7 @@ ncFilePaths = fullfile({files.folder}, {files.name});
 fprintf('共找到 %d 个 nc 文件。\n', numel(ncFilePaths));
 
 %% ===== 批量循环处理 =====
-for i = 361:372  % 指定范围
+for i = 1:372  % 指定范围
     fprintf('🔹 正在处理第 %d / %d 个文件...\n', i, 372);
 
     path = ncFilePaths{i};
