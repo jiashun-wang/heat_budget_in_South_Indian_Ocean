@@ -2,6 +2,6 @@ download 下载
 
 preprocess 预处理
 
-visualization 可视化
+heat_budget 热收支计算
 
-analysis 分析
+combine 合并
